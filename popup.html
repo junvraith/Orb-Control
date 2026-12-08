@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orb Control</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;min-height:580px;background:#081426;color:#eef5ff;font-family:"Segoe UI",Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.app{padding:19px}
+.header,.brand,.welcome-top,.section-heading,.quest-counter,footer{display:flex;align-items:center;justify-content:space-between}
+.brand{justify-content:flex-start;gap:11px}
+.logo{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:white;font-size:27px;background:linear-gradient(145deg,#398cff,#1551a5);box-shadow:0 5px 20px #1769c855}
+.header h1{font-size:17px}
+.header p,.version,.eyebrow,.counter-label,.muted,footer{font-size:9px;letter-spacing:1.2px;color:#7894b8}
+.version{padding:6px 9px;border:1px solid #29476d;border-radius:20px}
+.welcome{margin-top:23px;padding:18px;border:1px solid #244c7d;border-radius:17px;background:radial-gradient(circle at 90% 0%,#2867b955,transparent 45%),linear-gradient(145deg,#173963,#102541)}
+.welcome-top{justify-content:flex-start;gap:8px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#52d99a;box-shadow:0 0 9px #52d99a}
+.welcome h2{margin-top:15px;font-size:27px;line-height:1.2}
+.welcome h2 span{color:#69adff}
+.welcome>p{margin-top:8px;color:#a7c0df;font-size:12px}
+.quest-counter{margin-top:20px;padding:13px;border-radius:11px;background:#ffffff0c}
+.counter-label{display:block}
+.quest-counter strong{display:block;margin-top:5px;font-size:28px}
+.counter-icon{color:#78b8ff;font-size:27px}
+.section{margin-top:23px}
+.section-heading h3{font-size:13px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mode-card{position:relative;min-height:112px;padding:13px;text-align:left;border:1px solid #203c5e;border-radius:12px;color:#d9eaff;background:#10223a}
+.mode-card.selected{border-color:#398cff;background:#17365a;box-shadow:inset 0 0 0 1px #398cff33}
+.mode-icon{display:block;margin-bottom:10px;color:#6daeff;font-size:23px}
+.mode-card strong{display:block;font-size:11px}
+.mode-card small{display:block;margin-top:5px;color:#91aaca;font-size:9px}
+.mode-check{display:none;position:absolute;top:9px;right:10px;color:#6daeff}
+.mode-card.selected .mode-check{display:block}
+.mode-description{margin-top:9px;color:#7994b5;font-size:10px}
+.actions{display:grid;gap:9px;margin-top:20px}
+.primary-button,.secondary-button{width:100%;min-height:43px;border-radius:10px;font-size:11px;font-weight:700;letter-spacing:.8px}
+.primary-button{border:0;color:white;background:linear-gradient(100deg,#2875dc,#398fff);box-shadow:0 5px 18px #2875dc33}
+.secondary-button{border:1px solid #397cc4;color:#a8d0ff;background:#122b49}
+.primary-button:hover,.secondary-button:hover{filter:brightness(1.15)}
+.action-note{color:#7189a8;font-size:9px;text-align:center;line-height:1.5}
+.quest-section{padding-top:3px}
+.refresh-button{border:0;color:#78b8ff;background:transparent;font-size:10px}
+.empty-state{margin-top:12px;padding:22px 13px;text-align:center;border:1px dashed #294564;border-radius:12px;background:#0d1d32}
+.empty-icon{margin-bottom:9px;color:#6caeff;font-size:25px}
+.empty-state strong{display:block;font-size:11px}
+.empty-state p{margin-top:7px;color:#7891af;font-size:10px;line-height:1.5}
+.quest-list{display:grid;gap:8px;margin-top:12px}
+.quest-item{padding:12px;border:1px solid #203c5e;border-radius:10px;background:#10223a}
+.quest-item strong{font-size:11px}
+.quest-item p{margin-top:5px;color:#8da8c8;font-size:10px}
+footer{margin-top:25px;padding-top:12px;border-top:1px solid #1c3049}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="header">
+  <div class="brand"><div class="logo">◈</div><div><h1>Orb Control</h1><p>DISCORD QUEST COMPANION</p></div></div>
+  <span class="version">1.0</span>
+</header>
+<section class="welcome">
+  <div class="welcome-top"><span class="eyebrow">QUEST CONTROL CENTER</span><span class="status-dot"></span></div>
+  <h2>Your Quests.<br><span>Your Orbs.</span></h2>
+  <p>Organize suas campanhas em um só lugar.</p>
+  <div class="quest-counter"><div><span class="counter-label">QUESTS DETECTADAS</span><strong id="questCount">0</strong></div><span class="counter-icon">✦</span></div>
+</section>
+<section class="section">
+  <div class="section-heading"><h3>Modo de operação</h3><span class="muted">SELECIONE</span></div>
+  <div class="mode-grid">
+    <button class="mode-card selected" id="oneMode"><span class="mode-icon">①</span><strong>ONE BY ONE</strong><small>Uma Quest por vez</small><span class="mode-check">✓</span></button>
+    <button class="mode-card" id="unlimitedMode"><span class="mode-icon">∞</span><strong>ILIMITADO</strong><small>Organizar várias Quests</small><span class="mode-check">✓</span></button>
+  </div>
+  <p class="mode-description" id="modeDescription">Modo individual selecionado.</p>
+</section>
+<section class="actions">
+  <button class="primary-button" id="enrollButton">▶ &nbsp; ENROLL ALL</button>
+  <button class="secondary-button" id="claimButton">✦ &nbsp; CLAIM ALL</button>
+  <p class="action-note" id="actionMessage">Abra as campanhas oficiais para realizar as ações disponíveis.</p>
+</section>
+<section class="section quest-section">
+  <div class="section-heading"><h3>Campanhas</h3><button class="refresh-button" id="refreshButton">↻ Atualizar</button></div>
+  <div class="empty-state" id="emptyState"><div class="empty-icon">⌕</div><strong>Nenhuma campanha carregada</strong><p>A integração de leitura das campanhas será adicionada na próxima etapa.</p></div>
+  <div id="questList" class="quest-list"></div>
+</section>
+<footer><span>QP PROJECT</span><span>ORB CONTROL · 1.0.0</span></footer>
+</main>
+<script>
+const QUEST_URL = "https://discord.com/quest-home";
+let selectedMode = "one";
+const oneMode = document.getElementById("oneMode");
+const unlimitedMode = document.getElementById("unlimitedMode");
+const modeDescription = document.getElementById("modeDescription");
+const actionMessage = document.getElementById("actionMessage");
+
+function selectMode(mode) {
+  selectedMode = mode;
+  oneMode.classList.toggle("selected", mode === "one");
+  unlimitedMode.classList.toggle("selected", mode === "unlimited");
+  modeDescription.textContent = mode === "one"
+    ? "Modo individual selecionado. Organize uma campanha por vez."
+    : "Modo ilimitado selecionado. Organize várias campanhas em sequência.";
+}
+oneMode.addEventListener("click", () => selectMode("one"));
+unlimitedMode.addEventListener("click", () => selectMode("unlimited"));
+
+function openDiscordQuests(message) {
+  chrome.tabs.create({url: QUEST_URL});
+  actionMessage.textContent = message;
+}
+document.getElementById("enrollButton").addEventListener("click", () => {
+  openDiscordQuests(selectedMode === "one"
+    ? "Página oficial aberta. Selecione a Quest que deseja iniciar."
+    : "Página oficial aberta. Você poderá organizar várias Quests por lá.");
+});
+document.getElementById("claimButton").addEventListener("click", () => {
+  openDiscordQuests("Confira as Quests concluídas e reivindique as recompensas disponíveis no Discord.");
+});
+document.getElementById("refreshButton").addEventListener("click", () => {
+  document.getElementById("questCount").textContent = "0";
+  actionMessage.textContent = "A leitura automática de campanhas ainda não está conectada nesta versão.";
+});
+</script>
+</body>
+</html>

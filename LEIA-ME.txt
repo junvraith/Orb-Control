@@ -1,0 +1,33 @@
+ORB CONTROL 1.1.0 - SITE INSTALÁVEL
+
+O QUE É
+Uma aplicação web responsiva para celular e computador. Pode ser instalada pelo navegador quando publicada em um endereço HTTPS.
+
+COMO PUBLICAR PELO CELULAR
+1. Extraia o ZIP.
+2. Crie um repositório novo no GitHub, por exemplo: orb-control.
+3. Envie todos os arquivos e pastas desta pasta para a raiz do repositório. Não envie apenas o ZIP.
+4. No GitHub, abra Settings > Pages.
+5. Em Build and deployment, selecione Deploy from a branch.
+6. Escolha a branch main e a pasta /(root), depois salve.
+7. Aguarde o GitHub Pages publicar e abra o endereço HTTPS mostrado nessa página.
+
+COMO INSTALAR
+Android (Edge/Chrome): abra o endereço publicado. No menu do navegador, escolha Instalar aplicativo ou Adicionar à tela inicial (o nome varia).
+Windows (Edge/Chrome): abra o mesmo endereço. Use o ícone de instalação na barra de endereço ou Menu > Aplicativos > Instalar este site como aplicativo.
+
+O QUE ESTA VERSÃO FAZ
+- Interface adaptável a celular e PC.
+- ONE BY ONE mostra uma Quest de cada vez.
+- ILIMITADO mostra toda a lista.
+- Permite adicionar, marcar como concluída para controle pessoal e remover Quests.
+- Salva a lista localmente no navegador/dispositivo.
+- ENROLL ALL e CLAIM ALL abrem a página oficial de Quests do Discord.
+
+LIMITAÇÕES IMPORTANTES
+- Esta versão ainda NÃO detecta automaticamente campanhas nem sincroniza progresso com o Discord.
+- Os botões ENROLL ALL e CLAIM ALL são atalhos para a página oficial. Eles não inscrevem nem resgatam automaticamente.
+- A marcação de concluída é apenas uma anotação local.
+- Não informe senha, token de usuário ou código de autenticação do Discord ao Orb Control.
+
+Para funcionar como aplicativo instalável e offline, o site precisa ser publicado em HTTPS. Abrir o index.html diretamente pelo gerenciador de arquivos não habilita a instalação PWA.
